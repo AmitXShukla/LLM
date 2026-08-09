@@ -1,0 +1,8 @@
+{"task":"metre","input":"धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः","answer":"yes","prediction":"yes"}
+{"task":"metre","input":"विद्या विद्या विद्या विद्या","answer":"no","prediction":"yes"}
+{"task":"metre","input":"मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय","answer":"yes","prediction":"yes"}
+{"task":"sandhi","input":"तदपि","answer":"तत् अपि","prediction":"तत् अपि"}
+{"task":"sandhi","input":"विद्यार्थी","answer":"विद्या अर्थी","prediction":"विद्य अर्थी"}
+{"task":"sandhi","input":"सूर्योदय","answer":"सूर्य उदय","prediction":"सूर्य उदय"}
+{"task":"completion","input":"धर्मक्षेत्रे कुरुक्षेत्रे","answer":"समवेता युयुत्सवः","prediction":"समवेता युयुत्सवः"}
+{"task":"completion","input":"विद्या ददाति विनयं","answer":"विनयाद्याति पात्रताम्","prediction":"विनयं ददाति विद्याम्"}

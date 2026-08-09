@@ -1,0 +1,40 @@
+# Python packages used by the code examples in code/.
+# The book itself is built with MyST (Node.js) and does not need these.
+#
+# Pin exact versions in your own environment. Version drift causes about half
+# of all "it worked yesterday" problems in this field. See Step 0.
+
+torch
+numpy
+transformers
+datasets
+tokenizers
+sentencepiece
+accelerate
+peft
+trl
+evaluate
+matplotlib
+tqdm
+
+# Tokenizer + data code (Steps 3-7)
+regex          # grapheme clusters and Indic-aware pre-tokenization (steps 3-5, 7)
+pypdf          # PDF text extraction for the data audit (step 6)
+# `tokenizers` above is used directly by step 4's train_sanskrit_bpe.py
+
+# QLoRA 4-bit fine-tuning (Step 11). On DGX Spark install inside the NVIDIA
+# PyTorch container; use bf16, never fp16.
+bitsandbytes
+
+# Multimodal healthcare code (Steps 21-22, 24)
+torchvision   # X-ray transfer learning + video backbone
+
+# Serving and quantization (Step 18)
+# vllm
+
+# Deduplication (Step 7)
+# datasketch
+
+# Experiment tracking (Step 0) - pick one
+# wandb
+# trackio
