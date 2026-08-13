@@ -1,8 +1,7 @@
 # I Built a Tiny GPT That Speaks Sanskrit in a Weekend — Here's What Broke
 
-> *A from-scratch transformer, ~250 lines of Python, and one Unicode lesson that
-> humbled me. Drop-in ready for Medium / HackerNoon. Replace the* `[👉 ...]`
-> *markers with your own outputs and screenshots.*
+> A from-scratch transformer, ~250 lines of Python, and one Unicode lesson that
+> humbled me. 
 
 ---
 
@@ -93,7 +92,6 @@ in the whole project.
 > Sanskrit *akshara* but not identical — they were defined by different people for
 > different goals. For a weekend model, `\X` is the pragmatic sweet spot.
 
-`[👉 Screenshot idea: paste your own terminal output of` `python devanagari_tokenizer.py` `here.]`
 
 ---
 
@@ -114,7 +112,6 @@ model. I wrote the attention math out by hand instead of calling a library, so I
 could actually *see* the `query · key → mask → softmax → weighted values` dance.
 If you want the line-by-line, it's all in my `TEACHING.md`.
 
-`[👉 Optional: drop in the attention code snippet from train_sanskrit_gpt.py here.]`
 
 ---
 
@@ -127,20 +124,11 @@ weights. Watching the loss fall is weirdly addictive.
 On my tiny starter corpus (twenty famous verses), here's a sample after a short
 run:
 
-```
-[👉 PASTE YOUR OWN GENERATED SAMPLE HERE — run:
-    python train_sanskrit_gpt.py
- and copy the text under "----- sample -----"]
-```
-
 Is it gibberish? Mostly, yes — and that's the point I want to make. Every "word"
 it produced was built from **valid aksharas**, no broken syllables, because of
 the tokenizer choice. The output is nonsense not because the model is broken, but
 because it's *starving*. Twenty verses is nothing. Which brings me to the part
 nobody warns you about.
-
-`[👉 Screenshot idea: your loss curve, train vs val. Note where val loss turns
-back up — that's overfitting on the tiny corpus.]`
 
 ---
 
@@ -174,7 +162,6 @@ clean, deduplicated, properly-encoded Sanskrit corpus is the actual moat — and
 it's the thing the big multilingual models are *worst* at, because they treat
 Sanskrit as a rounding error inside a hundred other languages.
 
-`[👉 Screenshot idea: your own prepare_data.py output across your real PDFs.]`
 
 ---
 
@@ -200,7 +187,7 @@ point.
 ### Run it yourself
 
 The full project — both tokenizers, the data pipeline, and the ~250-line model —
-is here: `[👉 your repo link]`. It runs on a laptop CPU for the toy corpus and
+is here: `[👉 https://github.com/AmitXShukla/LLM]`. It runs on a laptop CPU for the toy corpus and
 flies on a DGX Spark.
 
 ```bash
@@ -212,5 +199,5 @@ python train_sanskrit_gpt.py --smoke  # 30-second sanity run
 If you found the tokenization bit useful, that's the part I'd love feedback on —
 how are *you* handling aksharas in your Indic NLP work?
 
-`[👉 CTA: like / follow / subscribe — and tell me which ancient language I should
+`[👉 like / follow / subscribe — and tell me which ancient language I should
 try next.]`
