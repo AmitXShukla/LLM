@@ -9,6 +9,8 @@
 
 **Read the book online: <https://amitxshukla.github.io/LLM/>**
 
+**YouTube Video Tutorials: <https://www.youtube.com/playlist?list=PLDVmV30T-kdA>**
+
 ---
 
 ## What this book is
