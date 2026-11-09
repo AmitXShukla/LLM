@@ -1,0 +1,25 @@
+{
+  "base": "defaults.json",
+  "name": "Ed-tech: homework doubt solving for school students (Telugu + English)",
+  "requests_per_month": 800000,
+  "avg_input_words": 40,
+  "avg_output_words": 150,
+  "system_prompt_tokens": 500,
+  "api": {
+    "tokens_per_word": 4.0
+  },
+  "self_host": {
+    "peak_factor": 6,
+    "tokens_per_word": 2.5
+  },
+  "context": {
+    "industry": "Education",
+    "languages": "Telugu, English",
+    "episode": "Episode 4 recipe",
+    "task": "explain a textbook question step by step in the student's language",
+    "privacy": "medium (minors)",
+    "latency": "chat (seconds)",
+    "kpi": "teacher-rated answer quality on a fixed question set, cost per student per month",
+    "why_small_wins": "Long answers make output tokens expensive; exam seasons need predictable cost."
+  }
+}

@@ -11,6 +11,10 @@ code/
 └── step-11-adapt-base-model/
 ```
 
+**Season 2** (business use cases, small fine-tuned models) lives in
+[`season-2/`](season-2/): a shared toolkit plus one folder per episode.
+Narration scripts are in [`../docs/season-2/`](../docs/season-2/).
+
 ## Rules for code in this book
 
 1. **It must run.** If it does not run on a clean machine, it does not belong

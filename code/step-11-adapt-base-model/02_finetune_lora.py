@@ -106,7 +106,7 @@ def main():
         gradient_accumulation_steps=8,     # effective batch = 2 * 8 = 16
         learning_rate=2e-4,                # LoRA likes a higher LR than full fine-tuning
         lr_scheduler_type="cosine",
-        warmup_ratio=0.03,
+        warmup_steps=0.03,   # float < 1 = fraction of steps (Transformers 5 removed warmup_ratio)
         logging_steps=5,
         max_length=1024,
         completion_only_loss=True,         # <-- the important one

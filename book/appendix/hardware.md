@@ -112,3 +112,43 @@ That is a realistic schedule for one person. It is also why this project is a
 - [Step 0](../00-setup.md) — setting up
 - [Step 9](../09-training-run.md) — where memory and bandwidth bite
 :::
+
+---
+
+## Small devices: Raspberry Pi, Jetson, phones, laptops
+
+:::{tip} 🎬 Watch along — Season 2, Episode 7
+Code: [`code/season-2/ep07-small-devices/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2/ep07-small-devices)
+:::
+
+Two rules answer most "will it run on this?" questions before you buy anything.
+
+**Memory = weights + KV cache + working space.**
+
+- weights = parameters × bits per weight ÷ 8. A 4B model at `Q4_K_M` (≈ 4.85 bits) is about 2.4 GB.
+- KV cache = 2 × layers × KV heads × head size × context length × users × bytes per value.
+  For Qwen3-4B at 4,096 tokens and 16-bit values, that is about 0.6 GB.
+- working space: roughly half a gigabyte.
+
+Phones keep most of their memory for the operating system and other apps, so an
+"8 GB phone" may offer only 3–4 GB to your model.
+
+**Writing speed ≈ memory bandwidth ÷ model size, times about one half.** To
+write each token, the device reads every weight once. A Raspberry Pi 5 moves
+about 17 GB/s, so a 2.4 GB model writes only a few tokens per second; a 1.7B
+model at about 1 GB is two to three times faster. Reading the prompt is
+compute-bound and much faster.
+
+Rough figures (check the exact model you buy, and measure):
+
+| Device | Usable for a model | Bandwidth | Comfortable model size at Q4 |
+|---|---|---|---|
+| Raspberry Pi 5, 8 GB | ~5.5 GB | ~17 GB/s | 0.6B–1.7B (4B fits, but slowly) |
+| Jetson Orin Nano Super, 8 GB | ~6 GB | ~102 GB/s | up to 4B |
+| Phone, 8 GB | ~3.5 GB | ~60 GB/s | 0.6B–1.7B |
+| Phone, 12 GB | ~5.5 GB | ~77 GB/s | up to 4B |
+| Laptop, 16 GB (CPU) | ~10 GB | ~80 GB/s | up to 8B |
+| Mac, 16 GB | ~11 GB | ~100 GB/s | up to 8B |
+
+`fit_calculator.py` does this arithmetic for any device and model;
+`bench_device.py` measures the truth on the device with Ollama's own counters.

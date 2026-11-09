@@ -1,0 +1,20 @@
+# Season 2. On DGX Spark install inside the NVIDIA PyTorch container and do
+# NOT reinstall torch: use the container's Blackwell build. bf16, never fp16.
+torch
+transformers>=5.0     # note: Transformers 5 removed warmup_ratio; use a float warmup_steps
+peft>=0.19
+trl>=1.7
+datasets>=4.0
+accelerate>=1.0
+tokenizers
+bitsandbytes>=0.43    # only for --4bit (QLoRA)
+pytest                # tests/
+
+# Serving the baseline / teacher (Episode 1 throughput, expand_with_teacher.py)
+# vllm                # Sarvam-30B currently needs Sarvam's vLLM instructions; see its model card
+# sglang
+
+# Episodes 5-8
+numpy                 # Episode 8 vector index (already installed with torch)
+# Episode 5 uses llama.cpp (convert_hf_to_gguf.py, llama-quantize, llama-imatrix) and Ollama;
+# install them from their own projects. Episode 6 needs vllm or sglang on the GPU server.

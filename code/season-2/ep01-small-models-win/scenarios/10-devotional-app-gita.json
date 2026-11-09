@@ -1,0 +1,24 @@
+{
+  "base": "defaults.json",
+  "name": "Devotional app: Bhagavad Gita verse explainer with citations",
+  "requests_per_month": 20000,
+  "avg_input_words": 30,
+  "avg_output_words": 60,
+  "system_prompt_tokens": 300,
+  "api": {
+    "tokens_per_word": 3.0
+  },
+  "self_host": {
+    "peak_factor": 3
+  },
+  "context": {
+    "industry": "Publishing / spiritual apps",
+    "languages": "Sanskrit, Hindi, English",
+    "episode": "Episode 2",
+    "task": "cite chapter.verse exactly, refuse verses outside the catalogue",
+    "privacy": "low",
+    "latency": "chat (seconds)",
+    "kpi": "citation accuracy, refusal on unknown verses",
+    "why_small_wins": "Not on cost at this volume. A small model wins only if exact citations and refusals matter more than the bill, or volume grows."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "base": "defaults.json",
+  "name": "Law firm: summarise Hindi court orders for lawyers",
+  "requests_per_month": 3000,
+  "avg_input_words": 4000,
+  "avg_output_words": 400,
+  "system_prompt_tokens": 300,
+  "api": {
+    "tokens_per_word": 3.0
+  },
+  "self_host": {
+    "peak_factor": 2,
+    "data_work_one_off": 6000
+  },
+  "context": {
+    "industry": "Legal",
+    "languages": "Hindi",
+    "episode": "Counter-example",
+    "task": "summarise long judgments; a lawyer checks every summary",
+    "privacy": "high",
+    "latency": "minutes",
+    "kpi": "lawyer edits per summary, minutes saved per order",
+    "why_small_wins": "Usually it does not: low volume and very long documents favour a strong API. Mention it so clients trust your other numbers."
+  }
+}

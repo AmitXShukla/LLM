@@ -1,0 +1,25 @@
+{
+  "base": "defaults.json",
+  "name": "Government scheme helpline: eligibility and document questions (multiple Indian languages)",
+  "requests_per_month": 1000000,
+  "avg_input_words": 35,
+  "avg_output_words": 90,
+  "system_prompt_tokens": 700,
+  "api": {
+    "tokens_per_word": 3.5
+  },
+  "self_host": {
+    "peak_factor": 5,
+    "tokens_per_word": 2.0
+  },
+  "context": {
+    "industry": "Public sector",
+    "languages": "Hindi plus state languages",
+    "episode": "Episodes 2 and 4 recipes",
+    "task": "answer from the scheme's official rules, hand off anything not covered",
+    "privacy": "high",
+    "latency": "chat (seconds)",
+    "kpi": "correct answers on a test set built from the official rules, hand-off rate",
+    "why_small_wins": "Citizen data often has to stay on government infrastructure, and volume is very high."
+  }
+}

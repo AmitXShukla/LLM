@@ -99,3 +99,41 @@ distilling R1 into small Qwen/Llama models beat running RL on them directly.
 The same idea shrinks a big ECG or X-ray model into a compact one for a wearable
 or edge device — a "teacher → student" transfer that keeps most of the accuracy at
 a fraction of the size.
+
+---
+
+## 💼 The business version: a teacher that writes new *questions*, not new answers
+
+:::{tip} 🎬 Watch along — Season 2, Episode 3
+`expand_with_teacher.py` is demonstrated in the Urdu episode.
+:::
+
+Clients never have enough labelled examples. The cheapest safe trick is a mild
+form of sequence distillation: a big **teacher** model rewrites each customer
+message in new ways (different words, spellings, politeness, Roman vs. native
+script) while you **keep the answer a human already approved**.
+
+```bash
+# teacher served locally, e.g. Sarvam-30B with vLLM on the DGX Spark
+python common/expand_with_teacher.py --episode ep03-urdu --per-item 5 \
+    --base-url http://localhost:8000/v1 --model sarvamai/sarvam-30b
+```
+
+- The labels stay human: only the *phrasing* grows. 20 seed questions become 120.
+- Every synthetic row is marked `synthetic: true, needs_review: true`. A native
+  speaker skims them before training.
+- **Synthetic rows never go into the test set.** You would be grading the student
+  on the teacher's homework.
+- Read the teacher's licence. Sarvam-30B is Apache 2.0; some other models forbid
+  using their outputs to train competing models.
+
+---
+
+## 📱 Shrink the student until it fits the device (Season 2, Episode 7)
+
+The same idea, in the other direction: instead of growing the data, shrink the
+model. `code/season-2/ep07-small-devices/run_sizes.sh` runs an episode's full
+loop for 0.6B, 1.7B and 4B students and prints one table with every size. For a
+Raspberry Pi or a phone, pick the **smallest** student whose fine-tuned scores
+are still good enough. Fine-tuning often narrows the gap between sizes
+on a narrow task, which is exactly why small devices are viable for business use.

@@ -1,0 +1,25 @@
+{
+  "base": "defaults.json",
+  "name": "UK hospital: explain discharge instructions to patients in Urdu, Punjabi and Tamil, as a draft for nurse review",
+  "requests_per_month": 6000,
+  "avg_input_words": 700,
+  "avg_output_words": 300,
+  "system_prompt_tokens": 300,
+  "api": {
+    "tokens_per_word": 4.0
+  },
+  "self_host": {
+    "peak_factor": 2,
+    "tokens_per_word": 2.5
+  },
+  "context": {
+    "industry": "Healthcare (UK and Europe)",
+    "languages": "Urdu, Punjabi, Tamil",
+    "episode": "Capstone recipe",
+    "task": "rewrite clinical instructions in plain Tamil; a nurse approves every draft",
+    "privacy": "very high",
+    "latency": "minutes",
+    "kpi": "nurse edits per draft, patient comprehension check",
+    "why_small_wins": "On cost alone the API wins at this volume. Self-host only if patient records must not leave the hospital (UK and EU data-protection rules make this a common requirement)."
+  }
+}

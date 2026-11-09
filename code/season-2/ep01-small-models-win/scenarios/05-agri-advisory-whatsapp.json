@@ -1,0 +1,25 @@
+{
+  "base": "defaults.json",
+  "name": "Agri-input company: farmer advisory on WhatsApp (Hindi, Marathi)",
+  "requests_per_month": 400000,
+  "avg_input_words": 40,
+  "avg_output_words": 100,
+  "system_prompt_tokens": 600,
+  "api": {
+    "tokens_per_word": 3.2
+  },
+  "self_host": {
+    "peak_factor": 8,
+    "tokens_per_word": 2.0
+  },
+  "context": {
+    "industry": "Agriculture",
+    "languages": "Hindi, Marathi",
+    "episode": "Episode 2 recipe",
+    "task": "answer crop, pest and product questions from the company's approved guide; escalate anything unsure",
+    "privacy": "medium",
+    "latency": "chat (seconds)",
+    "kpi": "answers matching the approved guide, escalations to agronomists",
+    "why_small_wins": "Answers must stay inside an approved guide, and sowing season creates sharp peaks you can plan for."
+  }
+}

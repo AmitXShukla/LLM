@@ -101,3 +101,16 @@ Existing tokenizers shred Devanagari — conjuncts, sandhi, compounds — into
 nonsense, and that is a major reason off-the-shelf models are poor at Sanskrit.
 
 Whatever path you take, do not skip [Steps 3 to 5](../03-tokenizers.md).
+
+---
+
+## And after that: API, base model, or small fine-tune?
+
+Once you can adapt a model, a second, more commercial version of this question
+arrives: should a business **call a big API**, **run an open base model**, or
+**run a small model fine-tuned on its own data**?
+
+There is no single answer here either. Volume, input length, language and
+privacy decide. [From model to client](business-use-cases.md) works through ten
+real kinds of business with the Season 2 cost calculator. With example prices,
+seven favour a small fine-tuned model and three favour the API.

@@ -1,0 +1,25 @@
+{
+  "base": "defaults.json",
+  "name": "Gulf bank / remittance house: WhatsApp and app assistant for South Asian customers (Roman Urdu + Urdu)",
+  "requests_per_month": 500000,
+  "avg_input_words": 30,
+  "avg_output_words": 40,
+  "system_prompt_tokens": 500,
+  "api": {
+    "tokens_per_word": 2.2
+  },
+  "self_host": {
+    "peak_factor": 5,
+    "tokens_per_word": 1.6
+  },
+  "context": {
+    "industry": "Banking and remittances (UAE, Saudi Arabia, Qatar and the wider Gulf)",
+    "languages": "Roman Urdu, Urdu",
+    "episode": "Episode 3",
+    "task": "classify intent as JSON, reply in the customer's script, fraud first",
+    "privacy": "high",
+    "latency": "chat (seconds)",
+    "kpi": "intent accuracy, valid-JSON rate, time to block a stolen card",
+    "why_small_wins": "Millions of South Asian customers write in Roman Urdu, financial data the bank wants to keep in-region, high volume of short messages, fixed set of intents."
+  }
+}

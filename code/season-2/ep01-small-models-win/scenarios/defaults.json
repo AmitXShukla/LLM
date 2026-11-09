@@ -1,0 +1,26 @@
+{
+  "_about": "Shared EXAMPLE numbers for every business case in this folder. Each case file starts from these and overrides what is different. Replace prices with current quotes before showing a client.",
+  "currency_symbol": "$",
+  "system_prompt_tokens": 400,
+  "api": {
+    "label": "hosted frontier API (example price)",
+    "price_per_million_input": 2.5,
+    "price_per_million_output": 10.0,
+    "tokens_per_word": 3.0
+  },
+  "self_host": {
+    "label": "fine-tuned 4B-8B model on one DGX Spark-class box",
+    "hardware_cost": 4000,
+    "amortize_months": 24,
+    "avg_power_watts": 200,
+    "electricity_per_kwh": 0.15,
+    "ops_hours_per_month": 8,
+    "ops_hourly_rate": 50,
+    "fine_tune_one_off": 500,
+    "data_work_one_off": 3000,
+    "throughput_output_tokens_per_sec": 400,
+    "throughput_input_tokens_per_sec": 4000,
+    "peak_factor": 4,
+    "tokens_per_word": 1.8
+  }
+}

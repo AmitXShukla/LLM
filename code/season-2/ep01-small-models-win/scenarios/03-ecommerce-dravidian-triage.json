@@ -1,0 +1,25 @@
+{
+  "base": "defaults.json",
+  "name": "E-commerce: support-ticket triage (Tamil, Telugu, Kannada, native + romanized)",
+  "requests_per_month": 1500000,
+  "avg_input_words": 50,
+  "avg_output_words": 30,
+  "system_prompt_tokens": 450,
+  "api": {
+    "tokens_per_word": 4.0
+  },
+  "self_host": {
+    "peak_factor": 3,
+    "tokens_per_word": 2.5
+  },
+  "context": {
+    "industry": "E-commerce",
+    "languages": "Tamil, Telugu, Kannada",
+    "episode": "Episode 4",
+    "task": "detect language, intent, priority; draft a first reply",
+    "privacy": "medium",
+    "latency": "seconds to minutes",
+    "kpi": "routing accuracy, high-priority tickets caught, agent minutes saved",
+    "why_small_wins": "Very high volume, short structured outputs, and the token tax is heaviest in Dravidian scripts."
+  }
+}

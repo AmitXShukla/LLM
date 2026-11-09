@@ -5,8 +5,15 @@ short_title: "11. Adapt a base model"
 
 # Step 11 — Adapt a large open model
 
-**Goal:** get a genuinely useful Sanskrit model by starting from someone else's
-trained model.
+**Goal:** get a genuinely useful model, in Sanskrit or in any Indian language,
+by starting from someone else's trained model.
+
+:::{tip} 🎬 Watch along — Season 2
+This chapter is the backbone of **Season 2** on YouTube. Episode 1 asks *whether*
+to adapt a small model at all; Episodes 2–4 apply this chapter's recipe to
+Hindi + Sanskrit, Urdu, and Tamil, Telugu and Kannada. Code:
+[`code/season-2/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2).
+:::
 
 ---
 
@@ -30,6 +37,28 @@ on a strong base model, not random initialization.
 If you only do one thing from this book, do this step.
 :::
 
+### Two ways to adapt, and which one you need
+
+People say "fine-tuning" for two different jobs. Mixing them up is the most
+common planning mistake in this whole area.
+
+| | **Teach knowledge** | **Teach behaviour** |
+|---|---|---|
+| What changes | what the model *knows*: a language, a vocabulary, a body of texts | how the model *acts*: format, tone, rules, when to say "I don't know" |
+| Data | lots of raw text (millions of words) | a few hundred to a few thousand question → answer pairs |
+| Method | continued pretraining, often with tokenizer surgery | supervised fine-tuning (SFT), almost always LoRA |
+| Example | make a model genuinely better at classical Sanskrit | make a model answer insurance questions only from the policy, in Hinglish, and escalate complaints |
+| Where in this chapter | sections 1–7 below | the code walkthrough and the Season 2 section at the end |
+
+**Most business work is the second kind.** A strong modern base model already
+knows Hindi, Urdu or Tamil well enough. What it lacks is *your client's rules*.
+That is why every Season 2 episode uses LoRA on a few dozen to a few thousand
+examples, not continued pretraining.
+
+**Classical Sanskrit is often the first kind.** Base models know far less of
+it, so sections 1–7 matter. Many real projects do both: knowledge first, then
+behaviour on top.
+
 ---
 
 ## What you do
@@ -47,9 +76,19 @@ handle Indic scripts far better than others. Test before you commit: run your
 [Step 3](03-tokenizers.md) fertility script on the candidates, and try a few
 Sanskrit prompts.
 
-**Size third.** Pick the largest you can comfortably fine-tune with your
-hardware. On a 128 GB unified-memory machine, a 7B to 14B model with QLoRA is
-very comfortable.
+**Size third.** For *knowledge*, pick the largest you can comfortably fine-tune
+with your hardware. On a 128 GB unified-memory machine, a 7B to 14B model with
+QLoRA is very comfortable. For *behaviour* on a narrow business task, start
+small: a 4B model is often enough, and it is cheaper and faster to serve
+forever after. Move up only if your evaluation says so.
+
+Candidates worth testing when this was written (late 2026):
+
+| Model family | Sizes to try | Why |
+|---|---|---|
+| Qwen3 | 4B, 8B | strong multilingual base, easy to LoRA, Apache 2.0 |
+| Gemma 3 | 4B, 12B | good Indic coverage; check the Gemma licence terms |
+| Sarvam (`sarvamai/sarvam-30b`) | 30B mixture-of-experts | built for Indian languages, Apache 2.0; a strong *baseline* and *teacher* even if you fine-tune something smaller |
 
 :::{warning} Do not trust any list of "best models"
 The specific best model changes every few months, including any list in this
@@ -64,6 +103,13 @@ anything.
 This is your baseline. Without it you will never know whether you helped.
 People skip this constantly and then cannot answer the only question that
 matters.
+
+For business work, measure **three** contenders on the same test set: a
+frontier API, the base small model, and (later) your fine-tuned small model.
+`code/season-2/common/evaluate.py` scores all three the same way, and
+`report.py` puts them in one table. If the base model is already good enough,
+stop: there is no project, and telling the client so is worth more than an
+invoice.
 
 ### 3. Do tokenizer surgery
 
@@ -237,7 +283,9 @@ cfg = SFTConfig(
     output_dir="./adapter", num_train_epochs=3,
     per_device_train_batch_size=2, gradient_accumulation_steps=8,  # effective batch = 16
     learning_rate=2e-4,            # LoRA tolerates a higher LR than full fine-tuning
-    lr_scheduler_type="cosine", warmup_ratio=0.03,
+    lr_scheduler_type="cosine",
+    warmup_steps=0.03,             # a float < 1 = fraction of all steps
+                                   # (Transformers 5 removed warmup_ratio)
     max_length=1024,
     completion_only_loss=True,     # ← score the answer, not the parroted question
     gradient_checkpointing=True,   # trade a little compute for a lot of memory
@@ -282,3 +330,52 @@ to a few hundred hand-checked pairs.
 - 🗺️ Architecture diagrams: [`docs/notes/finetuning-architecture-diagram.md`](https://github.com/AmitXShukla/LLM/tree/main/docs/notes/finetuning-architecture-diagram.md)
 - 📘 Deep dive (58-page PDF): [`docs/reports/fine-tuning-foundation-models.pdf`](https://github.com/AmitXShukla/LLM/tree/main/docs/reports/fine-tuning-foundation-models.pdf)
 :::
+
+---
+
+## 💼 Season 2: the same recipe, for a paying client
+
+The code above teaches the mechanics on 15 Sanskrit examples. Season 2 wraps
+the same three ideas (frozen base, small LoRA adapter, loss on the answer only)
+into one loop you can run for any client, in any language:
+
+```{mermaid}
+flowchart LR
+    A[client data<br/>FAQ, tickets, CSV] --> B[seed JSONL<br/>reviewed by a native speaker]
+    B --> C[make_dataset.py<br/>validate + leakage guard]
+    C --> D[evaluate.py<br/>BASELINE]
+    C --> E[train_lora.py<br/>LoRA / QLoRA]
+    E --> F[evaluate.py<br/>TUNED]
+    D --> G[report.py<br/>before vs after table]
+    F --> G
+```
+
+One command runs all of it on the DGX Spark:
+
+```bash
+cd code/season-2
+bash ep03-urdu/run.sh                      # Qwen3-4B by default
+STUDENT=Qwen/Qwen3-8B QLORA=1 bash ep03-urdu/run.sh
+SARVAM_URL=http://localhost:8000/v1 bash ep03-urdu/run.sh   # also score Sarvam-30B
+```
+
+What is different from the 15-example script, and why:
+
+| Change | Why it matters for a business |
+|---|---|
+| A **system prompt that carries the rules** (`prompts.json`) | "answer only from the policy", "fraud first", "reply in the customer's script". The adapter learns to *obey* them, and the client can read them |
+| One **seed format** with `meta.checks` | you decide *how to grade* before you train ([Step 10](10-evaluation.md)) |
+| A **leakage guard** in `make_dataset.py` | an eval question that also appears in training inflates every score |
+| A **token-length warning** in `train_lora.py` | Indic text can need 2–4× more tokens; examples longer than `--max-length` lose the end of their answer, and the model learns to stop mid-sentence |
+| `--dry-run` and `--smoke` | check the whole pipeline on a laptop, offline, before spending GPU time |
+
+The three worked examples, each built around a real kind of buyer:
+
+| Episode | Client (fictional) | Language | What the adapter learns |
+|---|---|---|---|
+| 2 | InsurancePlus Health | Hindi, Hinglish, Sanskrit | answer from the policy, add `[ESCALATE]`; cite Gita verses, say `[NOT_FOUND]` for unknown ones |
+| 3 | HamRah Bank | Roman Urdu, Urdu | return `{"intent", "reply"}` JSON; transliterate Roman Urdu to Urdu script |
+| 4 | BazaarKart | Tamil, Telugu, Kannada | return language, intent, priority and a reply in the customer's script |
+
+[Step 12](12-instruction-tuning.md) explains how to design data like this, and
+[Step 10](10-evaluation.md) how to grade it.

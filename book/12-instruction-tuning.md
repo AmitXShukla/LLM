@@ -5,7 +5,14 @@ short_title: "12. Instruction tuning"
 
 # Step 12 — Teach it to follow instructions
 
-**Goal:** turn a model that continues text into a model that answers questions.
+**Goal:** turn a model that continues text into a model that answers questions,
+and then into one that follows *your* rules.
+
+:::{tip} 🎬 Watch along — Season 2, Episodes 2–4
+The "for a business" section at the end of this chapter is what Episodes 2, 3
+and 4 build on camera: a Hindi insurance bot, a Roman Urdu bank assistant, and
+a Tamil, Telugu and Kannada ticket triager.
+:::
 
 ---
 
@@ -154,4 +161,116 @@ prompt tokens *masked* so the model is graded only on its answer.
 :::{warning} Mix your task types
 A dataset that is 100% "translate" produces a translator, not an assistant. Mix
 translate / explain / complete / define so the model *generalises*.
+:::
+
+---
+
+## 💼 Instruction tuning for a business (Season 2)
+
+Everything above still applies. A business adds one more demand: the model must
+follow **rules that someone else wrote**, every time, in the customer's own
+language and script. This section is the design guide behind Season 2's three
+language episodes.
+
+### 1. Write the rules down as a system prompt first
+
+Before any data, write the client's rules in plain language, in
+`prompts.json`. From Episode 2:
+
+> *Answer ONLY from the POLICY text. Never invent amounts, dates or coverage.
+> Reply in the customer's own style: Hindi in Devanagari if they wrote in
+> Devanagari, Hinglish in Latin letters if they wrote in Latin letters. … If the
+> customer is complaining, threatening legal action, asking to cancel, or
+> describing a medical emergency, end with the tag [ESCALATE].*
+
+Three reasons to start here:
+
+- **The client can read and approve it.** Nobody can approve a weight file.
+- **Every training example then demonstrates the rules.** The adapter learns
+  to *obey* the prompt, not to memorise answers.
+- **Changing a rule later** (a new phone number, a new priority) often needs
+  only a prompt edit and a short re-train, not a new dataset.
+
+### 2. Make every important behaviour *measurable*
+
+A rule you cannot check is a rule you cannot sell. Season 2 turns each rule into
+something a script can grade:
+
+| Business rule | How it becomes measurable |
+|---|---|
+| hand angry, legal or emergency cases to a human | reply ends with `[ESCALATE]` |
+| never invent a source | reply starts with `[NOT_FOUND]` for unknown verses |
+| the bank's code routes on the intent | reply is JSON: `{"intent": ..., "reply": ...}` |
+| Hinglish in, Hinglish out | most letters of the reply are in the expected script |
+| cite the exact verse | the chapter.verse reference matches |
+
+You will see each of these again in [Step 10](10-evaluation.md), where the grading code lives.
+
+### 3. One human-readable seed format
+
+Clients send spreadsheets, not trainer files. Season 2 keeps one simple format
+that a native speaker can review line by line:
+
+```json
+{"id": "train-support-hi-latn-03", "task": "support", "lang": "hi-latn",
+ "input": "POLICY: ...\nCUSTOMER: claim status kaise check karu?",
+ "output": "Aap app ke 'My Claims' section mein status dekh sakte hain, ...",
+ "meta": {"checks": ["chrf", "script:auto", "escalate"], "script": "latin"}}
+```
+
+`common/csv_to_seed.py` turns a client's CSV into this format;
+`common/make_dataset.py` validates it and converts it to the chat
+prompt/completion format the trainer needs. Two separate files, two separate
+jobs: the seed file is for **people**, the trainer file is for **the machine**.
+
+### 4. Code-mixed and romanized text is the normal case
+
+Most real customers in South Asia do not type in textbook script. They write
+Hinglish, Roman Urdu, "Tanglish", "Tenglish" and "Kanglish": their language in
+Latin letters, with English words mixed in, and no standard spelling.
+
+- **Put romanized examples in training *and* in the test set**, as their own
+  language code (`hi-latn`, `ur-latn`, `ta-latn`). Otherwise you will never
+  notice the model failing on half your real traffic.
+- **Normalize spelling variants** before training and at serving time. Episode 3's
+  `normalize.py` maps `bht`, `bohot` and `bahut` to one form, and fixes Arabic
+  look-alike letters inside Urdu script. Run the *same* normalizer on training
+  data, test data and live messages.
+- **Reply in the customer's script.** Make it a rule and a check, not a hope.
+
+### 5. Teach the model when *not* to answer
+
+Every Season 2 dataset includes examples where the right answer is to refuse or
+hand off: questions the policy does not cover, angry customers, verses outside
+the catalogue (including one made up on purpose). Without these, a fine-tuned
+model becomes *more* confidently wrong, because every example it saw had an answer.
+
+A good starting mix: roughly one example in four or five should be a hand-off
+or refusal.
+
+### 6. Start with dozens, grow to hundreds, keep the test set human
+
+The seed sets in Season 2 are small on purpose (21 to 46 training examples per
+episode). They prove the recipe. A client project grows them:
+
+1. Collect real questions (FAQ, past tickets) → `csv_to_seed.py`.
+2. Expand the phrasing with a bigger "teacher" model → `expand_with_teacher.py`
+   ([Step 17](17-distillation.md)). The *answers* stay human-approved.
+3. Have a native speaker review the synthetic rows.
+4. **Never** put synthetic rows in the test set. You would be grading the
+   student on the teacher's homework.
+
+### 7. Watch the token budget in Indian scripts
+
+The same sentence can cost 2–4 times more tokens in Tamil or Kannada script
+than in English ([Step 3](03-tokenizers.md)). A long system prompt plus a long
+policy text plus a long answer can exceed `max_length`, and the trainer then
+cuts off the **end of the answer**, which teaches the model to stop mid-sentence.
+`train_lora.py` prints the median and maximum tokens per example and warns you
+before this happens.
+
+:::{important} ✅ You are ready for a client when
+You can show a table of the base model and your fine-tuned model on the same
+held-out test set, with the business checks (escalation, script, JSON, citation)
+as columns, and explain every number in it.
 :::

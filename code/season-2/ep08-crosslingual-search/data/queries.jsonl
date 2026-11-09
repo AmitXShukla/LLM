@@ -1,0 +1,39 @@
+{"id": "q01", "lang": "en", "script": "latin", "text": "Do your duty without worrying about the results", "gold": ["gita-2.47"], "answerable": true}
+{"id": "q02", "lang": "hi-latn", "script": "latin", "text": "karm karo, phal ki chinta mat karo", "gold": ["gita-2.47"], "answerable": true}
+{"id": "q03", "lang": "ta", "script": "tamil", "text": "பலனை எதிர்பார்க்காமல் கடமையைச் செய்", "gold": ["gita-2.47"], "answerable": true}
+{"id": "q04", "lang": "ur", "script": "arabic", "text": "آتما نہ پیدا ہوتی ہے نہ مرتی ہے", "gold": ["gita-2.20"], "answerable": true}
+{"id": "q05", "lang": "en", "script": "latin", "text": "the soul changes bodies the way a person changes old clothes", "gold": ["gita-2.22"], "answerable": true}
+{"id": "q06", "lang": "hi", "script": "devanagari", "text": "आत्मा को शस्त्र नहीं काट सकते और आग नहीं जला सकती", "gold": ["gita-2.23"], "answerable": true}
+{"id": "q07", "lang": "en", "script": "latin", "text": "whenever righteousness declines, God takes birth", "gold": ["gita-4.7"], "answerable": true}
+{"id": "q08", "lang": "hi-latn", "script": "latin", "text": "dharm ki raksha ke liye har yug mein janm leta hoon", "gold": ["gita-4.8"], "answerable": true}
+{"id": "q09", "lang": "en", "script": "latin", "text": "anger leads to delusion and loss of memory", "gold": ["gita-2.63"], "answerable": true}
+{"id": "q10", "lang": "te", "script": "telugu", "text": "కోపం వల్ల మోహం కలుగుతుంది", "gold": ["gita-2.63"], "answerable": true}
+{"id": "q11", "lang": "en", "script": "latin", "text": "yoga is skill in action", "gold": ["gita-2.50"], "answerable": true}
+{"id": "q12", "lang": "hi", "script": "devanagari", "text": "मनुष्य स्वयं ही अपना मित्र और स्वयं ही अपना शत्रु है", "gold": ["gita-6.5"], "answerable": true}
+{"id": "q13", "lang": "kn", "script": "kannada", "text": "ಎಲೆ, ಹೂವು, ಹಣ್ಣು ಅಥವಾ ನೀರನ್ನು ಭಕ್ತಿಯಿಂದ ಅರ್ಪಿಸಿದರೆ ಸ್ವೀಕರಿಸುತ್ತೇನೆ", "gold": ["gita-9.26"], "answerable": true}
+{"id": "q14", "lang": "en", "script": "latin", "text": "moderation in eating, sleeping and work", "gold": ["gita-6.17"], "answerable": true}
+{"id": "q15", "lang": "hi-latn", "script": "latin", "text": "bade log jaisa karte hain, baaki log bhi waisa hi karte hain", "gold": ["gita-3.21"], "answerable": true}
+{"id": "q16", "lang": "ur-latn", "script": "latin", "text": "sab dharm chhod kar meri sharan mein aao", "gold": ["gita-18.66"], "answerable": true}
+{"id": "q17", "lang": "en", "script": "latin", "text": "pleasure and pain come and go, endure them", "gold": ["gita-2.14"], "answerable": true}
+{"id": "q18", "lang": "hi", "script": "devanagari", "text": "नवजात बच्चे को पॉलिसी में कब जोड़ सकते हैं?", "gold": ["insuranceplus-newborn"], "answerable": true}
+{"id": "q19", "lang": "hi-latn", "script": "latin", "text": "claim ka paisa kitne din mein milta hai", "gold": ["insuranceplus-reimbursement"], "answerable": true}
+{"id": "q20", "lang": "hi", "script": "devanagari", "text": "इमरजेंसी में भर्ती होने पर कैशलेस के लिए कितने घंटे में बताना है?", "gold": ["insuranceplus-cashless"], "answerable": true}
+{"id": "q21", "lang": "hi-latn", "script": "latin", "text": "premium late ho gaya, kitne din tak bhar sakte hain", "gold": ["insuranceplus-grace"], "answerable": true}
+{"id": "q22", "lang": "en", "script": "latin", "text": "Is diabetes covered from day one?", "gold": ["insuranceplus-waiting"], "answerable": true}
+{"id": "q23", "lang": "hi-latn", "script": "latin", "text": "free health checkup kaise book karein", "gold": ["insuranceplus-checkup"], "answerable": true}
+{"id": "q24", "lang": "en", "script": "latin", "text": "what is the SMS number 56767 for?", "gold": ["insuranceplus-claim-status"], "answerable": true}
+{"id": "q25", "lang": "ur", "script": "arabic", "text": "میرا کارڈ چوری ہو گیا ہے، کیسے بلاک کروں؟", "gold": ["hamrah-card-block"], "answerable": true}
+{"id": "q26", "lang": "ur-latn", "script": "latin", "text": "ATM ne paisay nahi diye lekin account se kat gaye", "gold": ["hamrah-atm"], "answerable": true}
+{"id": "q27", "lang": "ur-latn", "script": "latin", "text": "transfer kiya tha lekin paisay nahi pohanche", "gold": ["hamrah-transfer"], "answerable": true}
+{"id": "q28", "lang": "ur", "script": "arabic", "text": "کیا بینک فون پر او ٹی پی مانگتا ہے؟", "gold": ["hamrah-otp"], "answerable": true}
+{"id": "q29", "lang": "ur-latn", "script": "latin", "text": "BAL 8080 kya hai", "gold": ["hamrah-balance"], "answerable": true}
+{"id": "q30", "lang": "ur", "script": "arabic", "text": "گاڑی کے قرض کی معلومات کہاں ملیں گی؟", "gold": ["hamrah-loans"], "answerable": true}
+{"id": "q31", "lang": "ta", "script": "tamil", "text": "திருப்பி அனுப்பிய பொருளுக்கு பணம் எப்போது வரும்?", "gold": ["bazaarkart-refund"], "answerable": true}
+{"id": "q32", "lang": "ta-latn", "script": "latin", "text": "payment fail aachu, panam eppo thirumbi varum?", "gold": ["bazaarkart-payment-failed"], "answerable": true}
+{"id": "q33", "lang": "te", "script": "telugu", "text": "పాస్‌వర్డ్ మర్చిపోయాను, లాగిన్ ఎలా చేయాలి?", "gold": ["bazaarkart-login"], "answerable": true}
+{"id": "q34", "lang": "kn", "script": "kannada", "text": "ಒಡೆದ ವಸ್ತು ಬಂದಿದೆ, ಹೇಗೆ ಹಿಂತಿರುಗಿಸುವುದು?", "gold": ["bazaarkart-return"], "answerable": true}
+{"id": "q35", "lang": "te-latn", "script": "latin", "text": "na order ekkada undi, status ela chudali?", "gold": ["bazaarkart-delivery"], "answerable": true}
+{"id": "q36", "lang": "hi-latn", "script": "latin", "text": "kya dental treatment cover hota hai?", "gold": [], "answerable": false}
+{"id": "q37", "lang": "ur-latn", "script": "latin", "text": "branch kitne baje band hoti hai?", "gold": [], "answerable": false}
+{"id": "q38", "lang": "en", "script": "latin", "text": "Which verse describes the Pandavas' exile in the forest?", "gold": [], "answerable": false}
+{"id": "q39", "lang": "ta", "script": "tamil", "text": "உங்கள் அலுவலகம் எங்கே உள்ளது?", "gold": [], "answerable": false}

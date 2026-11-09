@@ -34,6 +34,12 @@ work is not the focus.
 models including Sanskrit, multilingual Indic models, benchmarks, and
 digitisation. They include Sanskrit as one language among many.
 
+**Sarvam AI** — an Indian company releasing Indic-first open-weight models.
+In 2026 it published Sarvam-30B and Sarvam-105B under the Apache 2.0 licence,
+covering the major Indian languages. For this book's readers they are most
+useful as a **strong baseline to beat** and as a **teacher** for growing small
+datasets ([Step 17](../17-distillation.md)); Season 2 uses Sarvam-30B both ways.
+
 **Institutional digitisation projects** — including a major collaboration in
 Chennai between IIT Madras and Madras Sanskrit College, working through more
 than 110,000 rare manuscripts to build a native Sanskrit model. Real and

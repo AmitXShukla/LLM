@@ -1,0 +1,24 @@
+{
+  "base": "defaults.json",
+  "name": "Call centre: score every call transcript for quality and compliance (Hinglish)",
+  "requests_per_month": 200000,
+  "avg_input_words": 900,
+  "avg_output_words": 60,
+  "system_prompt_tokens": 350,
+  "api": {
+    "tokens_per_word": 2.5
+  },
+  "self_host": {
+    "peak_factor": 1.2
+  },
+  "context": {
+    "industry": "BPO / customer service",
+    "languages": "Hinglish",
+    "episode": "Episode 1 (worked example)",
+    "task": "read a long transcript, return a JSON score card",
+    "privacy": "high",
+    "latency": "overnight batch is fine",
+    "kpi": "share of calls reviewed (from about 2% sampled by humans to 100%), agreement with human reviewers",
+    "why_small_wins": "Long inputs make API bills large; batch jobs keep one box busy all night; recordings are sensitive."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Hindi/Hinglish insurance support bot (EXAMPLE numbers — replace before use)",
+  "currency_symbol": "$",
+  "requests_per_month": 300000,
+  "avg_input_words": 60,
+  "avg_output_words": 80,
+  "system_prompt_tokens": 400,
+  "api": {
+    "label": "hosted frontier API (example price, check the provider's current pricing)",
+    "price_per_million_input": 2.5,
+    "price_per_million_output": 10.0,
+    "tokens_per_word": 3.0
+  },
+  "self_host": {
+    "label": "fine-tuned 4B-8B model on one DGX Spark-class box",
+    "hardware_cost": 4000,
+    "amortize_months": 24,
+    "avg_power_watts": 200,
+    "electricity_per_kwh": 0.15,
+    "ops_hours_per_month": 8,
+    "ops_hourly_rate": 50,
+    "fine_tune_one_off": 500,
+    "data_work_one_off": 3000,
+    "throughput_output_tokens_per_sec": 400,
+    "throughput_input_tokens_per_sec": 4000,
+    "peak_factor": 4,
+    "tokens_per_word": 1.8
+  },
+  "_notes": {
+    "tokens_per_word": "Measure with fertility.py on the client's own text. Indic text on English-centric tokenizers is often 2-5x English.",
+    "throughput_output_tokens_per_sec": "Measure with vLLM or SGLang at the concurrency you expect (Episode 6). Do not guess.",
+    "peak_factor": "Busy-hour load divided by average load. 3-5 is common for customer support.",
+    "data_work_one_off": "Native-speaker review and labelling. Usually the biggest real cost, and the one clients forget.",
+    "throughput_input_tokens_per_sec": "How fast the box READS prompts (prefill). Matters for long inputs like transcripts and documents. Measure it too."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "base": "defaults.json",
+  "name": "Health insurer: policy and claims support bot (Hindi + Hinglish)",
+  "requests_per_month": 300000,
+  "avg_input_words": 60,
+  "avg_output_words": 80,
+  "self_host": {
+    "peak_factor": 4
+  },
+  "context": {
+    "industry": "Insurance",
+    "languages": "Hindi, Hinglish",
+    "episode": "Episode 2",
+    "task": "answer from policy text, escalate complaints and emergencies",
+    "privacy": "high",
+    "latency": "chat (seconds)",
+    "kpi": "escalation accuracy, right-script replies, share of chats solved without an agent",
+    "why_small_wins": "Narrow task, strict rules, health data that the insurer prefers to keep on its own servers."
+  }
+}

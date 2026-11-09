@@ -306,6 +306,52 @@ score here is fiction.
 
 ---
 
+## 8 · Evaluate for a business: before vs. after, same test set 💼
+
+:::{tip} 🎬 Watch along — Season 2
+Every Season 2 episode ends with the table this section builds.
+:::
+
+A client does not buy "it feels better". They buy a sentence like *"intent
+accuracy went from 52% to 91% on 300 held-out tickets"*. Getting there takes
+four habits.
+
+**1. Decide how to grade before you train.** Each Season 2 test item lists its
+own checks in `meta.checks`. The grading code is
+[`code/season-2/common/metrics.py`](https://github.com/AmitXShukla/LLM/blob/main/code/season-2/common/metrics.py),
+written without extra libraries so you can explain every line:
+
+| Check | What it measures | Scale |
+|---|---|---|
+| `chrf` | how close the answer is to the approved answer, by character pieces; robust to sandhi, agglutination and spelling variants, where word-based scores break | 0–100 |
+| `script:auto` → `right_script` | at least 70% of the reply's letters are in the expected script (Latin brand names like "UPI" are allowed) | pass / fail |
+| `json:intent,priority` | the reply is valid JSON, and each listed field matches | pass / fail per field |
+| `citation` | the chapter.verse in the approved answer appears in the reply (Devanagari digits allowed) | pass / fail |
+| `escalate` / `not_found` | the tag appears **exactly** when it should; a missing hand-off and a needless one both fail | pass / fail |
+
+**2. Score every contender on the same file.** The frontier API, the base
+model and your fine-tuned model each go through `evaluate.py`, which saves
+every answer (`answers.jsonl`) and the averages (`summary.json`). Read the
+answers, not only the averages: that is where you find the bug.
+
+**3. Report per language.** `report.py --by-lang` prints one table per language
+code. The overall average hides the failure that matters, for example a model
+that is fine in Tamil script and poor in romanized Kannada.
+
+**4. Print n and stay honest.** Every table includes the number of test items.
+Twelve tickets is a pilot, not a proof. Say so on camera and in the proposal,
+and say which numbers did **not** improve.
+
+```bash
+python common/evaluate.py --episode ep04-dravidian --name base-qwen3-4b \
+    --backend hf --model Qwen/Qwen3-4B-Instruct-2507
+python common/evaluate.py --episode ep04-dravidian --name tuned-qwen3-4b \
+    --backend hf --model Qwen/Qwen3-4B-Instruct-2507 --adapter ep04-dravidian/adapters/qwen3-4b
+python common/report.py --episode ep04-dravidian --by-lang
+```
+
+---
+
 ## Where people usually get stuck
 
 **Reporting only perplexity, because it is easy, and never finding out that the

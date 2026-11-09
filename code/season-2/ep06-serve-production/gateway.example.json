@@ -1,0 +1,32 @@
+{
+  "model_url": "http://localhost:8000/v1",
+  "timeout_seconds": 30,
+  "log_file": "logs/gateway.jsonl",
+  "clients": {
+    "insuranceplus": {
+      "episode": "../ep02-hindi-sanskrit",
+      "task": "support",
+      "model": "insuranceplus",
+      "context_file": "policies/insuranceplus.txt",
+      "context_label": "POLICY",
+      "fallback_reply": "Hum aapki baat hamari team tak pahuncha rahe hain, woh jald sampark karenge."
+    },
+    "hamrah": {
+      "episode": "../ep03-urdu",
+      "task": "support",
+      "model": "hamrah",
+      "json": true,
+      "normalize": "urdu",
+      "urgent_intents": ["fraud"],
+      "fallback_reply": "Main aap ko hamari team se jod raha hoon. Fori madad ke liye 800-000-000 par call karein."
+    },
+    "bazaarkart": {
+      "episode": "../ep04-dravidian",
+      "task": "triage",
+      "model": "bazaarkart",
+      "json": true,
+      "urgent_priorities": ["high"],
+      "fallback_reply": "We are connecting you to an agent."
+    }
+  }
+}

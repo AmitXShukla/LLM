@@ -92,6 +92,7 @@ project:
         - file: book/appendix/corpora.md
         - file: book/appendix/landscape.md
         - file: book/appendix/scratch-or-finetune.md
+        - file: book/appendix/business-use-cases.md
         - file: book/appendix/reading.md
 
 site:
