@@ -159,7 +159,7 @@ are indexed in [`docs/references.md`](docs/references.md).
 
 ## Build the book locally
 
-The book is written in [MyST Markdown](https://mystmd.org). You need Node.js 20 or newer.
+The book is written in [MyST Markdown](https://mystmd.org). You need Node.js 22 or newer.
 
 ```bash
 # install the MyST command line tool, once
