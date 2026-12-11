@@ -1,9 +1,9 @@
 ---
-title: "Step 25 — Release your model responsibly"
+title: "Step 27 — Release your model responsibly"
 short_title: "25. Release"
 ---
 
-# Step 25 — Release your model responsibly
+# Step 27 — Release your model responsibly
 
 **Goal:** put your work into the world in a way that helps people and does not
 create problems for you.

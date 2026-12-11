@@ -74,17 +74,19 @@ project:
         - file: book/18-quantization-serving.md
         - file: book/19-long-context-rag.md
 
-    - title: Part 6 - Go beyond text
+    - title: Part 6 - Gather the corpus
       children:
         - file: book/20-speech.md
         - file: book/21-vision.md
         - file: book/22-video.md
         - file: book/23-agents.md
-        - file: book/24-medical.md
+        - file: book/24-apparatus.md
+        - file: book/25-materia-medica.md
+        - file: book/26-epigraphy.md
 
     - title: Part 7 - Ship it
       children:
-        - file: book/25-release.md
+        - file: book/27-release.md
 
     - title: Appendix
       children:
@@ -94,6 +96,7 @@ project:
         - file: book/appendix/landscape.md
         - file: book/appendix/scratch-or-finetune.md
         - file: book/appendix/business-use-cases.md
+        - file: book/24-medical.md
         - file: book/appendix/reading.md
 
 site:

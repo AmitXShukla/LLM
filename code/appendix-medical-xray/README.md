@@ -1,4 +1,4 @@
-# Step 24 (X-ray) — Fracture / findings by transfer learning 🦴
+# Medical appendix (X-ray) — Fracture / findings by transfer learning 🦴
 
 Take an ImageNet-pretrained ResNet, replace the head, fine-tune on X-rays. Same
 idea as LoRA on a language model: reuse a big encoder, adapt a small part.

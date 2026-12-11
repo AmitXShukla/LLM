@@ -112,7 +112,7 @@ Link-only (check each source's licence before committing any PDF):
 - **QLoRA** (Dettmers et al., 2023) — 4-bit base + LoRA adapters. → Step 11.
 - **LoRA** (Hu et al., 2021) — low-rank adaptation. → Step 11.
 - **DPO** (Rafailov et al., 2023) — preference tuning without a reward model. → Step 13.
-- **MedGemma** (Google, 2026) — open medical vision-language models (arXiv:2507.05201). → Step 24.
-- **PTB-XL / MIT-BIH** — ECG arrhythmia benchmark datasets. → Step 24.
+- **MedGemma** (Google, 2026) — open medical vision-language models (arXiv:2507.05201). → Medical appendix.
+- **PTB-XL / MIT-BIH** — ECG arrhythmia benchmark datasets. → Medical appendix.
 - **NVIDIA NIM / TensorRT-LLM / Triton / Dynamo** — the private inference stack. → Step 18.
 - **Sarvam-1** — Indic-tuned base model with efficient Devanagari tokenizer. → Steps 3–5, 11.

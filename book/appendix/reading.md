@@ -78,7 +78,7 @@ morphological analysis, and the ongoing work on formalising the Ashtadhyayi. See
 | `verl`, OpenRLHF | Reinforcement learning at scale ([Step 14](../14-reasoning.md)) |
 | vLLM, SGLang | Fast serving ([Step 18](../18-quantization-serving.md)) |
 | llama.cpp | Local running, GGUF format |
-| MONAI | Medical imaging ([Step 24](../24-medical.md)) |
+| MONAI | Medical imaging ([medical appendix](../24-medical.md)) |
 
 ---
 

@@ -101,7 +101,7 @@ quality after compression **in Sanskrit**.
 
 :::{seealso} Related
 - [Step 8](08-modern-architecture.md) — why GQA mattered
-- [Step 25](25-release.md) — publishing quantized versions
+- [Step 27](27-release.md) — publishing quantized versions
 :::
 
 ---

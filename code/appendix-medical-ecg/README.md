@@ -1,4 +1,4 @@
-# Step 24 (ECG) — Heartbeat → arrhythmia ❤️
+# Medical appendix (ECG) — Heartbeat → arrhythmia ❤️
 
 A 1D ResNet that classifies 12-lead ECG windows into rhythm classes. Runs on
 **synthetic ECG** so you see the whole pipeline today; swap in PTB-XL or MIT-BIH

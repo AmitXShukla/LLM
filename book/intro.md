@@ -104,7 +104,7 @@ reasons are poor tokenization and a shortage of good annotated data.
 ### Reason 4: Everything you learn here transfers
 
 The same ideas run vision models, speech models, and medical models. Text is
-just the cheapest place to learn them. [Step 24](24-medical.md) shows how
+just the cheapest place to learn them. [the medical appendix](24-medical.md) shows how
 directly this transfers to X-rays and heart sounds.
 
 ---
@@ -236,7 +236,7 @@ push in, not as a solved fact.
 
 ## How to read this book
 
-The book is one long ladder. It runs from **Step 0** to **Step 25**. Each step
+The book is one long ladder. It runs from **Step 0** to **Step 27**. Each step
 assumes you did the step before it.
 
 Every step follows the same shape:
@@ -278,10 +278,11 @@ add Panini's rules back in.
 **Part 5 — Make it small and fast (Steps 16 to 19)**
 Mixture of Experts, distillation, quantization, serving, and RAG.
 
-**Part 6 — Go beyond text (Steps 20 to 24)**
-Speech, images, video, agents, and medical data.
+**Part 6 — Gather the corpus (Steps 20 to 26)**
+Speech, manuscript images, ritual video, the acquisition pipeline, variant
+readings, materia medica, and inscriptions.
 
-**Part 7 — Ship it (Step 25)**
+**Part 7 — Ship it (Step 27)**
 Safety, licences, and release.
 
 ---

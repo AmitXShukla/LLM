@@ -7,6 +7,10 @@ of frame features to read the temporal pattern (a fall, a seizure, agitation).
 
 This is again the encoder+head recipe — the encoder now spans space AND time.
 
+The same file serves two chapters: Step 22 uses it for ritual gesture and
+procedure steps, the medical appendix for patient behaviour. Only the classes and the
+training data change, which is the point.
+
 Runs out of the box on SYNTHETIC clips (--smoke). For real use, replace
 `synthetic_clips` with a loader that samples frames from your videos.
 

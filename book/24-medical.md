@@ -1,12 +1,14 @@
 ---
-title: "Step 24 — Medical images and heart sounds"
-short_title: "24. Medical data"
+title: "Does this transfer? Medical images and heart sounds"
+short_title: "Transfer: medical data"
 ---
 
-# Step 24 — Medical images and heart sounds
+# Does this transfer? Medical images and heart sounds
 
-:::{note} Chapter status
-Outline. To be expanded.
+:::{note} An appendix, not a step
+This is not part of the Sanskrit and Urdu pipeline, and nothing later depends on
+it. It is here to test a claim the book makes early on: that these skills are
+general. The two code folders it points at are tested and runnable.
 :::
 
 **Goal:** see how much of this book transfers to a completely different domain.
@@ -134,7 +136,7 @@ these.
 An ECG is a time series of voltages, usually 12 leads. Real datasets: **PTB-XL**
 (~21k clinical 12-lead recordings) and **MIT-BIH**. The encoder is a **1D CNN** —
 `Conv1d` slides over *time* instead of space. Full runnable file (with synthetic
-data so it runs today): [`code/step-24-medical-ecg/ecg_arrhythmia.py`](https://github.com/AmitXShukla/LLM/tree/main/code/step-24-medical-ecg).
+data so it runs today): [`code/appendix-medical-ecg/ecg_arrhythmia.py`](https://github.com/AmitXShukla/LLM/tree/main/code/appendix-medical-ecg).
 
 ### 🧱 A 1D ResNet block
 
@@ -185,7 +187,7 @@ AUPRC** — and pick your decision threshold by the clinical cost of a miss.
 Datasets: **ChestX-ray14**, **CheXpert**, **MURA**. The recipe is *transfer
 learning*: take a pretrained backbone (or a **medical** one like MedSigLIP),
 replace the head, fine-tune. Full runnable file:
-[`code/step-24-medical-xray/xray_finetune.py`](https://github.com/AmitXShukla/LLM/tree/main/code/step-24-medical-xray).
+[`code/appendix-medical-xray/xray_finetune.py`](https://github.com/AmitXShukla/LLM/tree/main/code/appendix-medical-xray).
 
 ```python
 import torch, torch.nn as nn, torchvision
@@ -247,7 +249,7 @@ keep a human in the loop.
 :::
 
 :::{seealso} 📚 Follow-along resources
-- ❤️ Runnable ECG model: [`code/step-24-medical-ecg/`](https://github.com/AmitXShukla/LLM/tree/main/code/step-24-medical-ecg)
-- 🦴 Runnable X-ray model: [`code/step-24-medical-xray/`](https://github.com/AmitXShukla/LLM/tree/main/code/step-24-medical-xray)
+- ❤️ Runnable ECG model: [`code/appendix-medical-ecg/`](https://github.com/AmitXShukla/LLM/tree/main/code/appendix-medical-ecg)
+- 🦴 Runnable X-ray model: [`code/appendix-medical-xray/`](https://github.com/AmitXShukla/LLM/tree/main/code/appendix-medical-xray)
 - 📘 Deep dive (Part III & IV of the 58-page PDF): [`docs/reports/fine-tuning-foundation-models.pdf`](https://github.com/AmitXShukla/LLM/tree/main/docs/reports/fine-tuning-foundation-models.pdf)
 :::

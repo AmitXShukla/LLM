@@ -94,5 +94,5 @@ Indic model", you will lose. If your plan is "the best tool for splitting
 compounds in classical texts", you can win.
 
 **Your model will be superseded.** Plan for it. This is why
-[Step 25](../25-release.md) says your evaluation set and tokenizer may outlast
+[Step 27](../27-release.md) says your evaluation set and tokenizer may outlast
 your weights.

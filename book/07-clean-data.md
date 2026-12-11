@@ -436,7 +436,7 @@ same verse ends up on both sides.
 
 **Cleaning without a manifest.** Six months from now someone will ask "where did
 this line come from?" and you will have no answer, and no legal basis for the
-release you were planning in [Step 25](25-release.md).
+release you were planning in [Step 27](27-release.md).
 
 ---
 
@@ -456,6 +456,6 @@ command. If you cannot, you have a corpus but not a recipe.
 - [Step 2](02-break-it.md) — experiment 5, what memorisation looks like from the inside
 - [Step 6](06-collect-data.md) — collecting it, and the folder layout this relies on
 - [Step 10](10-evaluation.md) — why contamination checking mattered
-- [Step 25](25-release.md) — why the manifest mattered
+- [Step 27](27-release.md) — why the manifest mattered
 - 📄 The full file: [`code/step-07-clean-data/clean_corpus.py`](https://github.com/AmitXShukla/LLM/blob/main/code/step-07-clean-data/clean_corpus.py)
 :::

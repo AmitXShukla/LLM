@@ -95,19 +95,21 @@ series both ways.
 | 18 | [Make it small and serve it](book/18-quantization-serving.md) | Draft |
 | 19 | [Long text and RAG](book/19-long-context-rag.md) | Outline |
 
-### Part 6 — Go beyond text
+### Part 6 — Gather the corpus
 | Step | Chapter | Status |
 |---|---|---|
-| 20 | [Speech](book/20-speech.md) | Outline |
-| 21 | [Images and manuscript OCR](book/21-vision.md) | Outline |
-| 22 | [Video](book/22-video.md) | Outline |
-| 23 | [Agents and tools](book/23-agents.md) | Outline |
-| 24 | [Medical images and heart sounds](book/24-medical.md) | Outline |
+| 20 | [Speech](book/20-speech.md) | Draft |
+| 21 | [Images and manuscript OCR](book/21-vision.md) | Draft |
+| 22 | [Video](book/22-video.md) | Draft |
+| 23 | [The acquisition pipeline](book/23-agents.md) | Draft |
+| 24 | [Variant readings and the critical apparatus](book/24-apparatus.md) | Draft |
+| 25 | [Lexicons and materia medica](book/25-materia-medica.md) | Draft |
+| 26 | [Inscriptions and material evidence](book/26-epigraphy.md) | Draft |
 
 ### Part 7 — Ship it
 | Step | Chapter | Status |
 |---|---|---|
-| 25 | [Release your model responsibly](book/25-release.md) | Draft |
+| 27 | [Release your model responsibly](book/27-release.md) | Draft |
 
 ### Appendix
 - [Glossary](book/appendix/glossary.md)
@@ -115,6 +117,7 @@ series both ways.
 - [Where to find Sanskrit and Urdu text](book/appendix/corpora.md)
 - [Who else is working on this](book/appendix/landscape.md)
 - [Should you build from scratch at all?](book/appendix/scratch-or-finetune.md)
+- [Does this transfer? Medical images and heart sounds](book/24-medical.md)
 - [Things worth reading](book/appendix/reading.md)
 
 ---
@@ -132,9 +135,15 @@ hardware, and time).
 | 🧹 [`code/step-06-data-audit/`](code/step-06-data-audit/) | PDFs → clean corpus, with an OCR health check | Steps 6–7 |
 | 🚀 [`code/step-11-adapt-base-model/`](code/step-11-adapt-base-model/) | LoRA/QLoRA fine-tuning: dataset → train → chat | Steps 11–13 |
 | 🧩 [`code/step-14-reasoning/`](code/step-14-reasoning/) | Verifiable rewards + GRPO, and a distillation set | Steps 14, 17 |
-| ❤️ [`code/step-24-medical-ecg/`](code/step-24-medical-ecg/) | 1D-CNN heartbeat → arrhythmia, imbalance-aware | Step 24 |
-| 🦴 [`code/step-24-medical-xray/`](code/step-24-medical-xray/) | X-ray → fracture by transfer learning | Steps 21, 24 |
-| 🎥 [`code/step-22-video/`](code/step-22-video/) | Per-frame CNN + temporal Transformer for behaviour | Step 22 |
+| ❤️ [`code/appendix-medical-ecg/`](code/appendix-medical-ecg/) | 1D-CNN heartbeat → arrhythmia, imbalance-aware | Medical appendix |
+| 🦴 [`code/appendix-medical-xray/`](code/appendix-medical-xray/) | X-ray → fracture by transfer learning | Step 21, medical appendix |
+| 🎥 [`code/step-22-video/`](code/step-22-video/) | Frame-budget arithmetic, adaptive sampling, ritual-step alignment, a real-time monitoring loop, and a small video model | Step 22, medical appendix |
+| 🎙️ [`code/step-20-speech/`](code/step-20-speech/) | Recitation → text: local ASR, forced alignment, an honest ASR audit, a rights ledger | Step 20 |
+| 📜 [`code/step-21-vision/`](code/step-21-vision/) | Manuscript page → text: scan audit, line segmentation, guarded local OCR, akshara-level scoring | Step 21 |
+| 🗂️ [`code/step-23-acquire/`](code/step-23-acquire/) | Catalogue harvesting (IIIF, OAI-PMH), recension-safe deduplication, a resumable fetch pipeline with a rights gate | Step 23 |
+| 📑 [`code/step-24-apparatus/`](code/step-24-apparatus/) | Critical apparatus → structured variants; witness agreement, grouping and an omission profile | Step 24 |
+| 🌿 [`code/step-25-materia-medica/`](code/step-25-materia-medica/) | Dictionaries and nighantus → structured entries; plant name → candidate taxa, never an identification | Step 25 |
+| 🪨 [`code/step-26-epigraphy/`](code/step-26-epigraphy/) | Era dates → Gregorian ranges (nine eras, lunar, regnal); earliest secure attestation with survival-bias caveats | Step 26 |
 
 ```bash
 # quickest taste — see the Sanskrit tokenization "gotcha" in 5 seconds

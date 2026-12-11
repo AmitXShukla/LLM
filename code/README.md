@@ -4,11 +4,18 @@ One folder per step. Each folder is self-contained and has its own README.
 
 ```
 code/
-├── step-01-tiny-transformer/
-├── step-04-sanskrit-tokenizer/
-├── step-06-data-audit/
-├── step-09-training/
-└── step-11-adapt-base-model/
+├── step-01-tiny-transformer/      ├── step-10-evaluation/
+├── step-02-break-it/              ├── step-11-adapt-base-model/
+├── step-03-tokenizers/            ├── step-14-reasoning/
+├── step-04-sanskrit-tokenizer/    ├── step-20-speech/
+├── step-05-urdu-tokenizer/        ├── step-21-vision/
+├── step-06-data-audit/            ├── step-22-video/
+├── step-07-clean-data/            ├── step-23-acquire/
+├── step-08-modern-architecture/   ├── step-24-apparatus/
+├── step-09-training/              ├── step-25-materia-medica/
+│                                  └── step-26-epigraphy/
+├── appendix-medical-ecg/      ─┐  the medical appendix: not part of the
+└── appendix-medical-xray/     ─┘  Sanskrit pipeline, nothing depends on them
 ```
 
 **Season 2** (business use cases, small fine-tuned models) lives in

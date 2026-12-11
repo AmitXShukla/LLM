@@ -29,7 +29,7 @@ never what you first assumed.
 Rough costs: a strong single GPU runs about 1 to 3 US dollars per hour on the
 common providers. Spot and preemptible instances are cheaper if your job can
 survive being interrupted — and with checkpointing from
-[Step 9](09-training-run.md), it can.
+[Step 9](../09-training-run.md), it can.
 
 **Budget for the whole book on rented compute: roughly 200 to 600 dollars**, if
 you are disciplined about shutting instances down. Set a billing alert on day
@@ -52,8 +52,8 @@ weakness.
 unified memory means you can load models that simply will not fit on a 24 GB
 consumer card, and you can do it without splitting the model across devices.
 
-**Continued pretraining and QLoRA fine-tuning** — [Step 11](11-adapt-base-model.md)
-and [Step 12](12-instruction-tuning.md). This is the machine's sweet spot. A 7B
+**Continued pretraining and QLoRA fine-tuning** — [Step 11](../11-adapt-base-model.md)
+and [Step 12](../12-instruction-tuning.md). This is the machine's sweet spot. A 7B
 to 14B model with QLoRA runs comfortably, and tools like Unsloth roughly double
 the speed and halve the memory again.
 
@@ -77,7 +77,7 @@ GPU's dedicated memory.
 Full-precision pretraining from scratch is bandwidth-hungry, so it will run
 noticeably slower here than on a multi-GPU workstation.
 
-This matters less than it sounds, because [Step 6](06-collect-data.md) already
+This matters less than it sounds, because [Step 6](../06-collect-data.md) already
 told you that from-scratch pretraining is not your path. The machine is weak at
 precisely the thing you should not be doing.
 :::
