@@ -20,7 +20,9 @@ project:
     - fine-tuning
   authors:
     - name: Amit Shukla
-      email: X.com/@ashuklax
+      # Preferred contact. Not in `email:` - MyST validates that field as an
+      # address, and an X handle is not one.
+      url: https://x.com/ashuklax
       github: AmitXShukla
       roles:
         - Writing
@@ -106,6 +108,10 @@ site:
     favicon: book/images/favicon.ico
     logo_text: Build Your Own LLM
   nav:
+    # MyST's validator objects to a bare `/`, but book/intro.md is the first
+    # toc entry and so is served as the site index: there is no `/intro` slug
+    # to point at, and GitHub Pages will not resolve an extensionless
+    # `/index`. The warning is cosmetic; the link works. Leave it.
     - title: Book
       url: /
     - title: Watch
