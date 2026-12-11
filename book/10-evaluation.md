@@ -308,8 +308,10 @@ score here is fiction.
 
 ## 8 · Evaluate for a business: before vs. after, same test set 💼
 
-:::{tip} 🎬 Watch along — Season 2
-Every Season 2 episode ends with the table this section builds.
+:::{tip} 🎥 Watch along — Season 2
+Every Season 2 episode ends with the table this section builds —
+[Tamil, Telugu and Kannada — LoRA for business](https://www.youtube.com/watch?v=oOaGbzcWxDE&list=PLLD6UcH5FLEs)
+is the clearest example: three languages, one eval set, before and after.
 :::
 
 A client does not buy "it feels better". They buy a sentence like *"intent

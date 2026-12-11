@@ -37,6 +37,7 @@ project:
   # ---------------------------------------------------------------------------
   toc:
     - file: book/intro.md
+    - file: book/videos.md
 
     - title: Part 1 - Understand the machine
       children:
@@ -104,5 +105,7 @@ site:
   nav:
     - title: Book
       url: /
+    - title: Watch
+      url: /videos
     - title: GitHub
       url: https://github.com/AmitXShukla/llm

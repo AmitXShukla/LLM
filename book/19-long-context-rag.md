@@ -77,7 +77,11 @@ in the prompt.
 
 ## Part C — Cross-lingual search and RAG in practice 🔎
 
-:::{tip} 🎬 Watch along — Season 2, Episode 8
+:::{tip} 🎥 Watch along — Season 2, Episode 8
+Still filming — the code is ready now:
+[`code/season-2/ep08-crosslingual-search/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2/ep08-crosslingual-search).
+New episodes appear in the
+[Season 2 playlist](https://www.youtube.com/playlist?list=PLLD6UcH5FLEs).
 :::
 
 India's documents and its users rarely share a script. The policy is in

@@ -117,8 +117,11 @@ That is a realistic schedule for one person. It is also why this project is a
 
 ## Small devices: Raspberry Pi, Jetson, phones, laptops
 
-:::{tip} 🎬 Watch along — Season 2, Episode 7
-Code: [`code/season-2/ep07-small-devices/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2/ep07-small-devices)
+:::{tip} 🎥 Watch along — Season 2, Episode 7
+Still filming — the code is ready now:
+[`code/season-2/ep07-small-devices/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2/ep07-small-devices).
+New episodes appear in the
+[Season 2 playlist](https://www.youtube.com/playlist?list=PLLD6UcH5FLEs).
 :::
 
 Two rules answer most "will it run on this?" questions before you buy anything.

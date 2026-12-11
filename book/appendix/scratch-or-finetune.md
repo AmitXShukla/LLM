@@ -8,6 +8,16 @@ short_title: Scratch or fine-tune?
 An honest look at a real disagreement, because you deserve to see both sides
 rather than be told there is one answer.
 
+::::{tip} 🎥 Watch along — Season 2
+The business version of this argument — build your own or buy an API — opens
+Season 2.
+
+:::{iframe} https://www.youtube.com/embed/g3RuXoGBA7I
+:width: 100%
+Build vs. buy AI models, explained simply.
+:::
+::::
+
 ---
 
 ## The disagreement

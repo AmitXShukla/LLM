@@ -41,6 +41,13 @@ python ablations.py --tiny           # 5: overfit tiny data
 Full file: [`code/step-02-break-it/ablations.py`](https://github.com/AmitXShukla/LLM/blob/main/code/step-02-break-it/ablations.py).
 :::
 
+:::{tip} 🎥 Watch this step — Season 1
+Three videos cover the parts you are about to break:
+[the causal mask](https://www.youtube.com/watch?v=8ca_kreHYhs&list=PLDVmV30T-kdA),
+[residuals and layer norm](https://www.youtube.com/watch?v=FIT7NDMQEds&list=PLDVmV30T-kdA) and
+[overfitting, train vs. validation](https://www.youtube.com/watch?v=Sj7i1b9psIQ&list=PLDVmV30T-kdA).
+:::
+
 :::{important} 🔬 The one rule of this chapter
 **Change one thing → run → write down what happened → put it back.** Two changes
 at once and you learn nothing, because you can't tell which change caused which
@@ -81,6 +88,8 @@ The rest of this chapter is the five experiments, in the same order.
 ---
 
 ## 1 · Remove the causal mask 🔓
+
+🎥 **Watch:** [Masked self-attention — the causal mask](https://www.youtube.com/watch?v=8ca_kreHYhs&list=PLDVmV30T-kdA)
 
 This is the most important bug in the entire field. In `Head.forward`, Step 1 had
 this line — it hides the future before the softmax:
@@ -165,6 +174,8 @@ every modern model normalizes first.
 
 ## 3 · Remove the residual connections 🛣️
 
+🎥 **Watch:** [The transformer block — residuals and layer norm](https://www.youtube.com/watch?v=FIT7NDMQEds&list=PLDVmV30T-kdA)
+
 Now remove the `x +` — the "add the input back" from Step 1's block:
 
 ```python
@@ -240,6 +251,8 @@ instead of losing a day guessing.
 ---
 
 ## 5 · Overfit on purpose 🧠
+
+🎥 **Watch:** [Learning or memorising? Train, validation, overfitting](https://www.youtube.com/watch?v=Sj7i1b9psIQ&list=PLDVmV30T-kdA)
 
 Keep the model exactly as Step 1, but feed it only a *tiny* slice of text and train
 for a long time. Point the data at, say, the first 100 KB and raise `max_iters`.

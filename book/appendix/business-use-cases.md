@@ -9,8 +9,9 @@ This book teaches you to build and adapt language models for Indian languages.
 This appendix answers the next question: **who pays for that, and when is a small
 fine-tuned model the right answer for them?**
 
-:::{tip} 🎬 Watch along — Season 2, Episode 1
-The numbers below come from
+:::{tip} 🎥 Watch along — Season 2, Episode 1
+[Small model vs. GPT API — real cost for 10 businesses](https://www.youtube.com/watch?v=Er5a9taRE14&list=PLLD6UcH5FLEs)
+walks through this table on camera. The numbers below come from
 [`code/season-2/ep01-small-models-win/compare_scenarios.py`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2/ep01-small-models-win).
 Every price is an **example**. Replace them with current quotes and your own
 measurements before showing a client anything.

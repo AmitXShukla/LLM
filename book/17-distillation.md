@@ -104,8 +104,9 @@ a fraction of the size.
 
 ## 💼 The business version: a teacher that writes new *questions*, not new answers
 
-:::{tip} 🎬 Watch along — Season 2, Episode 3
-`expand_with_teacher.py` is demonstrated in the Urdu episode.
+:::{tip} 🎥 Watch along — Season 2, Episode 3
+`expand_with_teacher.py` is demonstrated in the Urdu episode,
+[Fine-tuning an LLM for Roman Urdu banking](https://www.youtube.com/watch?v=oaXz2XAp1Oo&list=PLLD6UcH5FLEs).
 :::
 
 Clients never have enough labelled examples. The cheapest safe trick is a mild

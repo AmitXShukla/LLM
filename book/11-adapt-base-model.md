@@ -8,12 +8,22 @@ short_title: "11. Adapt a base model"
 **Goal:** get a genuinely useful model, in Sanskrit or in any Indian language,
 by starting from someone else's trained model.
 
-:::{tip} 🎬 Watch along — Season 2
-This chapter is the backbone of **Season 2** on YouTube. Episode 1 asks *whether*
-to adapt a small model at all; Episodes 2–4 apply this chapter's recipe to
-Hindi + Sanskrit, Urdu, and Tamil, Telugu and Kannada. Code:
-[`code/season-2/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2).
+::::{tip} 🎥 Watch along — Season 2
+This chapter is the backbone of
+[**Season 2**](https://www.youtube.com/playlist?list=PLLD6UcH5FLEs) on YouTube.
+[Build vs. buy](https://www.youtube.com/watch?v=g3RuXoGBA7I&list=PLLD6UcH5FLEs) and
+[small model vs. GPT API](https://www.youtube.com/watch?v=Er5a9taRE14&list=PLLD6UcH5FLEs) ask
+*whether* to adapt a small model at all; the next three apply this chapter's
+recipe to [Hindi insurance support](https://www.youtube.com/watch?v=_TPl60C-t4g&list=PLLD6UcH5FLEs),
+[Roman Urdu banking](https://www.youtube.com/watch?v=oaXz2XAp1Oo&list=PLLD6UcH5FLEs) and
+[Tamil, Telugu and Kannada triage](https://www.youtube.com/watch?v=oOaGbzcWxDE&list=PLLD6UcH5FLEs).
+Code: [`code/season-2/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2).
+
+:::{iframe} https://www.youtube.com/embed/_TPl60C-t4g
+:width: 100%
+The recipe below, start to finish, on a Hindi health-insurance support bot.
 :::
+::::
 
 ---
 

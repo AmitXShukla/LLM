@@ -29,6 +29,12 @@ in every model you work with.
 This chapter is the fix. Do not skip from Step 2 straight to Step 11.
 :::
 
+:::{tip} 🎥 Background — Season 1
+Before you swap the pieces, be sure you know what they do:
+[The transformer block — residuals and layer norm](https://www.youtube.com/watch?v=FIT7NDMQEds&list=PLDVmV30T-kdA)
+covers the pre-norm block and residual stream you are about to modernise.
+:::
+
 :::{tip} 🖥️ Read this chapter with the code open
 Everything below is
 [`code/step-08-modern-architecture/modern_gpt.py`](https://github.com/AmitXShukla/LLM/blob/main/code/step-08-modern-architecture/modern_gpt.py).

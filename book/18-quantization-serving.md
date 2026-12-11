@@ -155,8 +155,9 @@ decode for reasoning workloads.
 
 ## 💰 Is self-hosting worth it? Do the arithmetic first
 
-:::{tip} 🎬 Watch along — Season 2, Episode 1
-The calculator and the ten business cases below are the whole of Episode 1.
+:::{tip} 🎥 Watch along — Season 2, Episode 1
+The calculator and the ten business cases below are the whole of Episode 1:
+[Small model vs. GPT API — real cost for 10 businesses](https://www.youtube.com/watch?v=Er5a9taRE14&list=PLLD6UcH5FLEs).
 :::
 
 Before you quantize and serve anything for a client, answer the CFO's question:
@@ -204,8 +205,11 @@ own measurements before you show a client a single figure.
 
 ## 💻 From adapter to laptop (Season 2, Episode 5)
 
-:::{tip} 🎬 Watch along — Season 2, Episode 5
-Code: [`code/season-2/ep05-run-on-laptop/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2/ep05-run-on-laptop)
+:::{tip} 🎥 Watch along — Season 2, Episode 5
+Still filming — the code is ready now:
+[`code/season-2/ep05-run-on-laptop/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2/ep05-run-on-laptop).
+New episodes appear in the
+[Season 2 playlist](https://www.youtube.com/playlist?list=PLLD6UcH5FLEs).
 :::
 
 Sections 1–4 above are the theory. This is the concrete path for a model you
@@ -254,8 +258,11 @@ reference **in every language**: section 3's warning in practice.
 
 ## 🏭 One box, many clients (Season 2, Episode 6)
 
-:::{tip} 🎬 Watch along — Season 2, Episode 6
-Code: [`code/season-2/ep06-serve-production/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2/ep06-serve-production)
+:::{tip} 🎥 Watch along — Season 2, Episode 6
+Still filming — the code is ready now:
+[`code/season-2/ep06-serve-production/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2/ep06-serve-production).
+New episodes appear in the
+[Season 2 playlist](https://www.youtube.com/playlist?list=PLLD6UcH5FLEs).
 :::
 
 **Multi-LoRA serving.** Because every client's adapter shares the same frozen

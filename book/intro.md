@@ -20,6 +20,19 @@ short_title: Introduction
 
 ![Language](./images/language.jpg)
 
+::::{tip} 🎥 Prefer to watch?
+Every chapter of this book has been filmed, and the videos are free.
+**[Season 1](https://www.youtube.com/playlist?list=PLDVmV30T-kdA)** builds the transformer
+line by line; **[Season 2](https://www.youtube.com/playlist?list=PLLD6UcH5FLEs)** fine-tunes
+small models for real businesses. The
+[**Watch the series**](videos.md) page maps every video to its chapter.
+
+:::{iframe} https://www.youtube.com/embed/HeEi56rVuJE
+:width: 100%
+Start here — what this book, and the series, actually build.
+:::
+::::
+
 ---
 
 ## Who this book is for

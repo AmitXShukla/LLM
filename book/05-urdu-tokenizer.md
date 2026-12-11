@@ -8,6 +8,13 @@ short_title: "5. Urdu tokenizer"
 **Goal:** repeat Step 4 for a script that behaves completely differently — and
 find out that the hard part is not the tokenizer at all.
 
+:::{tip} 🎥 Watch along — Season 2
+[Fine-tuning an LLM for Roman Urdu banking](https://www.youtube.com/watch?v=oaXz2XAp1Oo&list=PLLD6UcH5FLEs)
+puts this chapter to work: a bank assistant that answers in whichever script the
+customer typed in. Code:
+[`code/season-2/ep03-urdu/`](https://github.com/AmitXShukla/LLM/tree/main/code/season-2/ep03-urdu).
+:::
+
 ---
 
 ## Why this step matters

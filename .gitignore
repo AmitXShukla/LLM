@@ -45,3 +45,8 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Private working folders - video production, research, assets, Remotion
+# projects. Local only: never published to GitHub.
+/season-3/
+/season-4/

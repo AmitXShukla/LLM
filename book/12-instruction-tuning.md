@@ -8,10 +8,11 @@ short_title: "12. Instruction tuning"
 **Goal:** turn a model that continues text into a model that answers questions,
 and then into one that follows *your* rules.
 
-:::{tip} 🎬 Watch along — Season 2, Episodes 2–4
+:::{tip} 🎥 Watch along — Season 2, Episodes 2–4
 The "for a business" section at the end of this chapter is what Episodes 2, 3
-and 4 build on camera: a Hindi insurance bot, a Roman Urdu bank assistant, and
-a Tamil, Telugu and Kannada ticket triager.
+and 4 build on camera: a [Hindi insurance bot](https://www.youtube.com/watch?v=_TPl60C-t4g&list=PLLD6UcH5FLEs),
+a [Roman Urdu bank assistant](https://www.youtube.com/watch?v=oaXz2XAp1Oo&list=PLLD6UcH5FLEs), and a
+[Tamil, Telugu and Kannada ticket triager](https://www.youtube.com/watch?v=oOaGbzcWxDE&list=PLLD6UcH5FLEs).
 :::
 
 ---

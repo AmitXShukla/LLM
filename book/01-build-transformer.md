@@ -35,6 +35,18 @@ python train_sanskrit_gpt.py             # the real (still tiny) run
 ```
 :::
 
+::::{tip} 🎥 Watch this chapter — Season 1
+This chapter *is*
+[Season 1 on YouTube](https://www.youtube.com/playlist?list=PLDVmV30T-kdA): one short video
+per part of the file. **Every numbered section below opens with a link to its own
+video.** Start with the overview, then read and watch in step.
+
+:::{iframe} https://www.youtube.com/embed/Pa8krKkWnOw
+:width: 100%
+What a language model actually does — the idea behind every line in this chapter.
+:::
+::::
+
 ---
 
 ## The shape of the whole file 🗺️
@@ -61,6 +73,8 @@ generating → and finally `main()`, the conductor.**
 ---
 
 ## 0 · The knobs — `Config` ⚙️
+
+🎥 **Watch:** [Every setting in a transformer, explained](https://www.youtube.com/watch?v=W02D6txbMqw&list=PLDVmV30T-kdA)
 
 Every choice you can tune lives in one small class at the top. Nothing is hidden.
 
@@ -100,6 +114,8 @@ corpus is in place.
 
 ## 1 · The data *is* the task — `get_batch` 📥
 
+🎥 **Watch:** [How LLMs train without labels — self-supervision](https://www.youtube.com/watch?v=Tfm-E_5O8HA&list=PLDVmV30T-kdA)
+
 Here's the trick that makes training possible with **no hand-labelling at all**.
 We take a window of aksharas as the input `x`, and *the same window shifted right
 by one* as the answer `y`. So at every position, the correct answer is simply the
@@ -136,6 +152,8 @@ too. Everything downstream is just this idea, scaled up.
 
 ## 2 · Turning an akshara into numbers — embeddings 🔢
 
+🎥 **Watch:** [What are embeddings? Token and position embeddings](https://www.youtube.com/watch?v=Qya0DHdhIys&list=PLDVmV30T-kdA)
+
 A model does maths, so first each akshara ID becomes a vector of numbers. We use
 **two** embeddings — one for *what* the akshara is, one for *where* it sits —
 because a transformer has no built-in sense of order. (These live inside the model
@@ -153,6 +171,9 @@ training, aksharas that behave similarly drift toward similar points — the mod
 ---
 
 ## 3 · Attention — the one genuinely new idea — `Head` 🔎
+
+🎥 **Watch:** [Attention — query, key and value](https://www.youtube.com/watch?v=yk6eFYPPbI8&list=PLDVmV30T-kdA), then
+[Masked self-attention — the causal mask](https://www.youtube.com/watch?v=8ca_kreHYhs&list=PLDVmV30T-kdA)
 
 This is the heart of the transformer, and the only truly new concept. Each
 position produces three vectors:
@@ -214,6 +235,8 @@ future from the past only — it can't peek at the answer. We set future entries
 
 ## 4 · Many heads at once — `MultiHeadAttention` 👀
 
+🎥 **Watch:** [Multi-head attention, with PyTorch code](https://www.youtube.com/watch?v=vyvP04Lk9CM&list=PLDVmV30T-kdA)
+
 One head learns one kind of relationship. We run several in parallel so the model
 can track several at once — maybe one head follows vowel signs, another follows
 word boundaries marked by a *danda* (`।`). We never assign these jobs; the heads
@@ -239,6 +262,8 @@ them back into the model's width.
 ---
 
 ## 5 · A place to think — `FeedForward` 🧮
+
+🎥 **Watch:** [The feed-forward network (MLP)](https://www.youtube.com/watch?v=C4n6G5bSopY&list=PLDVmV30T-kdA)
 
 Attention moves information *between* positions. The feed-forward MLP then lets
 each position *think* about what it just gathered — on its own. Widen to 4×, apply
@@ -267,6 +292,8 @@ That's the whole pattern, repeated `n_layer` times.
 ---
 
 ## 6 · One block — `Block` 🧱
+
+🎥 **Watch:** [The transformer block — residuals and layer norm](https://www.youtube.com/watch?v=FIT7NDMQEds&list=PLDVmV30T-kdA)
 
 A block bundles attention and the MLP with two supporting tricks: **residual
 connections** and **LayerNorm**.
@@ -306,6 +333,8 @@ flowchart TD
 ---
 
 ## 7 · The whole model + the loss — `SanskritGPT` 🏗️
+
+🎥 **Watch:** [What are logits? Cross-entropy loss](https://www.youtube.com/watch?v=_EOJVVKDZtg&list=PLDVmV30T-kdA)
 
 Now we stack everything: embeddings at the bottom, `n_layer` blocks in the middle,
 and a final layer (`lm_head`) that scores every possible next akshara.
@@ -362,6 +391,8 @@ learning is happening. ✅
 
 ## 8 · Making it write — `generate` 🎲
 
+🎥 **Watch:** [How LLMs write text — temperature, top-k, sampling](https://www.youtube.com/watch?v=T9WgBoLZhLM&list=PLDVmV30T-kdA)
+
 To produce text, we feed the context, look only at the logits for the *last*
 position, and sample the next akshara — then loop.
 
@@ -393,6 +424,8 @@ def generate(self, idx, max_new_tokens, temperature=1.0, top_k=None):
 
 ## 9 · Measuring honestly — `estimate_loss` 🧪
 
+🎥 **Watch:** [Learning or memorising? Train, validation, overfitting](https://www.youtube.com/watch?v=Sj7i1b9psIQ&list=PLDVmV30T-kdA)
+
 During training we periodically check the loss on a held-out **validation** split,
 so we can tell real learning from memorising.
 
@@ -418,6 +451,8 @@ def estimate_loss(model, splits, cfg, device):
 ---
 
 ## 10 · The conductor — `main()` 🎬
+
+🎥 **Watch:** [The 4 lines that train every neural network](https://www.youtube.com/watch?v=ri9ET2kV2wA&list=PLDVmV30T-kdA)
 
 This is the part the model itself doesn't show you, and it's where everything
 comes together. We'll take it in five small beats.

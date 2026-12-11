@@ -38,6 +38,13 @@ python train.py --resume run/latest.pt           # pick up after a crash
 ```
 :::
 
+:::{tip} 🎥 Watch along — Season 1
+[The 4 lines that train every neural network](https://www.youtube.com/watch?v=ri9ET2kV2wA&list=PLDVmV30T-kdA)
+is the training loop at the centre of this chapter, and
+[Train, validation and overfitting](https://www.youtube.com/watch?v=Sj7i1b9psIQ&list=PLDVmV30T-kdA)
+is the habit that tells you whether the run is working.
+:::
+
 ---
 
 ## The unbreakable rule: smoke first 🚦

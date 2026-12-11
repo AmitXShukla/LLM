@@ -9,7 +9,10 @@
 
 **Read the book online: <https://amitxshukla.github.io/LLM/>**
 
-**YouTube Video Tutorials: <https://www.youtube.com/playlist?list=PLDVmV30T-kdA>**
+**Watch the series:**
+[Season 1 — build it from scratch](https://www.youtube.com/playlist?list=PLDVmV30T-kdA)
+· [Season 2 — fine-tune small models for business](https://www.youtube.com/playlist?list=PLLD6UcH5FLEs)
+· [chapter-by-chapter video map](https://amitxshukla.github.io/LLM/videos)
 
 ---
 
@@ -30,6 +33,19 @@ You know some Python. You have touched PyTorch, or you are willing to learn it a
 Sanskrit teaches you **structure and scarcity**: sandhi, long compound words, and the hard fact that there is not much clean text. Urdu teaches you **mess and script**: right-to-left writing, unwritten short vowels, and half the internet's Urdu written in English letters.
 
 Together they cover almost every problem you will meet in a real low-resource language project.
+
+---
+
+## 🎥 The videos
+
+Every chapter has been filmed. Each chapter carries a **🎥 Watch** link to the
+video that covers it, and [`book/videos.md`](book/videos.md) maps the whole
+series both ways.
+
+| Season | Playlist | What it covers | Status |
+|---|---|---|---|
+| 1 | [build your own LLM from scratch](https://www.youtube.com/playlist?list=PLDVmV30T-kdA) | Steps 1–2, one short video per part of the transformer | 15 videos, complete |
+| 2 | [fine-tuning small models for business](https://www.youtube.com/playlist?list=PLLD6UcH5FLEs) | Steps 10–19 applied to Hindi, Urdu, Tamil, Telugu, Kannada | in production |
 
 ---
 
@@ -178,6 +194,7 @@ To turn it on the first time:
 .
 ├── book/            # the chapters, one Markdown file per step
 │   ├── intro.md     # the long introduction
+│   ├── videos.md    # the YouTube series, mapped to chapters
 │   ├── appendix/    # glossary, hardware, corpora, reading list
 │   └── images/      # figures used in chapters
 ├── docs/            # reference PDFs, papers, and notes (not built into the book)

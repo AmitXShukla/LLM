@@ -8,6 +8,12 @@ short_title: "0. Setup"
 **Goal:** have a machine, a working environment, and a way to record your
 experiments.
 
+:::{tip} 🎥 Watch this step — Season 1
+[Run a transformer in 5 minutes](https://www.youtube.com/watch?v=f_4dmxobWLM&list=PLDVmV30T-kdA)
+takes a blank machine to a first running model, so you can see where this
+chapter is heading before you read it.
+:::
+
 ---
 
 ## Why this step matters
