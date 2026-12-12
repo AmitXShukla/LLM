@@ -26,6 +26,10 @@ Called speech-to-text in product descriptions and ASR in papers.
 **Attention** — the mechanism by which each token looks at earlier tokens and
 decides which ones matter for predicting the next one.
 
+**Attestation** — the record that a word, name or practice appears in a
+surviving source, and so roughly when. An attestation shows a thing existed *by*
+a date; it says nothing about when it began.
+
 **Base model** — a model trained only to predict the next token. It has not yet
 been taught to follow instructions.
 
@@ -65,6 +69,9 @@ the assistant's begins.
 
 **Checkpoint** — a saved copy of the model's weights partway through training.
 
+**Checksum** — a short code computed from a file's bytes, used to prove it
+arrived unchanged. File names mislead; checksums do not.
+
 **chrF** — a score from 0 to 100 for how close a model's answer is to the approved answer, counted in small pieces of characters. Works well for Indian languages, where word-based scores break on sandhi and spelling variants.
 
 **Code-mixing** — switching between languages inside one message, as in Hinglish ("claim status kaise check karu?"). Normal in real customer messages.
@@ -75,6 +82,9 @@ they differ. The result is the critical apparatus.
 **Conformer** — a speech encoder that combines attention with convolution, so
 it sees both the whole utterance and the fine detail next to each frame. The
 architecture behind most of the strongest open Indian-language ASR models.
+
+**Conjunct** — two or more consonants written as one joined shape, as in
+`क्ष`. One akshara, several code points.
 
 **Contamination** — when test data has accidentally ended up in the training
 data, making evaluation scores meaningless.
@@ -88,6 +98,9 @@ on a single branch of a stemma.
 
 **Continued pretraining (CPT)** — carrying on the pretraining of an
 already-trained model, usually on new data such as a new language.
+
+**Corpus** — the collection of texts and recordings being gathered. The
+library. In Seasons 3 and 4 it is kept in labelled layers, never as one pile.
 
 **Critical apparatus** — the dense band of notes at the foot of a critical
 edition's page, recording what each manuscript actually reads where it differs
@@ -133,6 +146,8 @@ consent and benefit-sharing obligations that copyright does not cover.
 
 **FlashAttention** — a way of computing attention that never writes the full
 attention matrix to memory. Same result, much less memory.
+
+**Folio** — one leaf of a manuscript. Two pages, front and back.
 
 **Forced alignment** — finding the start and end time of every word or letter in
 audio when you *already know* the text. The same search a speech recognizer
@@ -185,9 +200,19 @@ scans.
 
 **Importance matrix** — llama.cpp's calibration step: sample text shows which weights matter most, and quantization protects those. Use text in your own languages.
 
+**Inference** — the moment of asking a trained model a question and getting an
+answer back. The model is no longer learning; it is being used.
+
+**Interpolation** — a passage added to a text later than the rest of it. A
+passage absent from a whole family of witnesses is the strongest textual signal
+of one.
+
 **Jaccard similarity** — the size of the overlap between two sets divided by the
 size of their union. Used here to measure how near-identical two documents are
 after turning each into a set of character n-grams.
+
+**Keypoints** — the joints of a body, stored as numbers rather than pixels: a
+stick figure. Records a hand position almost exactly and contains no faces.
 
 **KV cache** — stored keys and values from earlier tokens, kept during generation
 so they are not recomputed.
@@ -196,6 +221,9 @@ so they are not recomputed.
 which the variants are listed; written before the `]` bracket. In a dictionary
 or a tokenizer, the same word means the base form of a word, and the two senses
 are unrelated.
+
+**Locus** — the exact place in a text that an apparatus entry refers to:
+chapter, verse, line.
 
 **LoRA (Low-Rank Adaptation)** — training small add-on matrices instead of
 updating the whole model.
@@ -294,10 +322,17 @@ cut into lines without any model. Assumes a single column.
 **Projector** — the small network that maps image or audio vectors into a
 language model's space.
 
+**Provenance** — the record of where something came from and who has touched
+it: which source, which edition, which second of which recording, and whether a
+human has checked it. Text without it is a rumour; text with it is evidence.
+
 **QLoRA** — LoRA applied on top of a quantized model. The cheapest way to
 fine-tune.
 
 **Quantization** — storing weights with fewer bits to save memory.
+
+**Quarantine** — set aside rather than deleted, because something is wrong and
+a person must look. A quarantine pile with things in it is the pipeline working.
 
 **RAG (Retrieval-Augmented Generation)** — searching your documents and putting
 the relevant passages into the prompt, instead of expecting the model to know
@@ -368,6 +403,9 @@ useless. Check the script before trusting any error rate.
 **Seed data** — the small, human-written and human-reviewed set of examples a project starts from.
 
 **SFT (Supervised Fine-Tuning)** — training on example question and answer pairs.
+
+**Shelfmark** — the code a library uses to identify one manuscript on its
+shelves. Part of a manuscript's identity, like a recension.
 
 **Shingling** — cutting a document into overlapping fixed-length pieces
 ("shingles") so it becomes a set that can be compared with another. Character
